@@ -19,7 +19,7 @@ export function ProjectCard({ project, sticky = false, index = 0 }: ProjectCardP
     <article
       className={
         sticky
-          ? "min-[1200px]:sticky min-[1200px]:top-[70px] w-full"
+          ? "sticky top-[70px] w-full"
           : "w-full"
       }
       style={sticky ? { zIndex: 10 + index } : undefined}
