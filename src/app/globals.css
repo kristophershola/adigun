@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/* Inter & Inter Display local webfonts extracted from Framer */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/inter-display-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/inter-display-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/inter-display-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/inter-display-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/inter-display-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-muted: rgba(0, 0, 0, 0.5);
+  --color-border: rgba(0, 0, 0, 0.1);
+  --color-card-border: rgba(0, 0, 0, 0.2);
+  --color-surface-1: #f0f0f0;
+  --color-surface-2: #eaeaea;
+  --color-input-bg: #cccccc;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: "Inter Display", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hide system cursor on fine-pointer desktop devices to match Framer custom cursor */
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Exact Framer Typography Presets */
+.type-h1 {
+  font-family: "Inter Display", sans-serif;
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 0.9em;
+  letter-spacing: -0.04em;
+  color: #000000;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+}
+
+@media (min-width: 810px) {
+  .type-h1 {
+    font-size: 96px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-h1 {
+    font-size: 120px;
+  }
+}
+
+.type-h2 {
+  font-family: "Inter Display", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.05em;
+  letter-spacing: -0.04em;
+  color: #000000;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+}
+
+@media (min-width: 810px) {
+  .type-h2 {
+    font-size: 45px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-h2 {
+    font-size: 56px;
+    line-height: 1em;
+  }
+}
+
+.type-h3 {
+  font-family: "Inter Display", sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.05em;
+  letter-spacing: -0.04em;
+  color: #000000;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+}
+
+@media (min-width: 810px) {
+  .type-h3 {
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-h3 {
+    font-size: 40px;
+    line-height: 1em;
+  }
+}
+
+.type-brand {
+  font-family: "Inter Display", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1em;
+  letter-spacing: -0.02em;
+  color: #000000;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+}
+
+.type-body {
+  font-family: "Inter Display", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.25em;
+  letter-spacing: -0.02em;
+  color: #000000;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+}
+
+.type-meta {
+  font-family: "Inter Display", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.15em;
+  letter-spacing: -0.02em;
+  color: rgba(0, 0, 0, 0.5);
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+}
+
+.type-nav {
+  font-family: "Inter Display", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.1em;
+  letter-spacing: -0.02em;
+  color: #000000;
+  transition: color 0.2s ease;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+}
+
+.type-nav:hover {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* Marquee animation for About page client logos */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Container matching Framer 1620px max-width */
+.site-container {
+  width: 100%;
+  max-width: 1620px;
+  margin-left: auto;
+  margin-right: auto;
+}
