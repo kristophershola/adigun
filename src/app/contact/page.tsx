@@ -36,7 +36,10 @@ export default function ContactPage() {
             <br />
             MESSAGE
           </h1>
-          <h3 className="type-h3 text-black/50 max-w-[920px] leading-[1.15em]">
+          <h3
+            className="type-h3 max-w-[920px] leading-[1.15em]"
+            style={{ color: "rgba(0, 0, 0, 0.5)" }}
+          >
             For project inquiries, collaborations, or additional portfolio materials, please use the form below.
           </h3>
         </motion.div>
