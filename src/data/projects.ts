@@ -168,7 +168,7 @@ export const STATS = [
       "Supporting brands and products that have successfully secured funding and growth.",
   },
   {
-    value: 91,
+    value: 98,
     prefix: "",
     suffix: "%",
     decimals: 0,

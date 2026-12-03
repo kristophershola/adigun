@@ -1,7 +1,6 @@
 "use client";
 
 import { SOCIAL_LINKS } from "@/data/projects";
-import { Reveal } from "./Reveal";
 
 interface FooterProps {
   showHeadlineCta?: boolean;
@@ -34,7 +33,7 @@ export function Footer({ showHeadlineCta = true }: FooterProps) {
     <footer className="w-full bg-white">
       <div className="site-container px-6 md:px-10 xl:px-12">
         {showHeadlineCta && (
-          <Reveal className="flex flex-col justify-center min-h-[340px] min-[1200px]:min-h-[560px] py-16 min-[1200px]:py-12 gap-6">
+          <div className="flex flex-col justify-center min-h-[340px] min-[1200px]:min-h-[560px] py-16 min-[1200px]:py-12 gap-6">
             <h2 className="type-h2 max-w-[914px]">
               I help your brand shine, refine your ideas, and turn them into results.
             </h2>
@@ -50,7 +49,7 @@ export function Footer({ showHeadlineCta = true }: FooterProps) {
                 />
               </a>
             </div>
-          </Reveal>
+          </div>
         )}
 
         {/* Divider */}

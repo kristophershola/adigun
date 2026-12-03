@@ -23,9 +23,9 @@ export function Navbar() {
       setHidden(false);
       return;
     }
-    if (latest > 80 && latest > previous) {
+    if (latest >= 500 && latest > previous) {
       setHidden(true);
-    } else if (latest < previous || latest <= 80) {
+    } else if (latest < 450 || latest < previous - 12) {
       setHidden(false);
     }
   });
@@ -34,8 +34,8 @@ export function Navbar() {
     <>
       <motion.header
         initial={false}
-        animate={{ y: hidden ? -72 : 0 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        animate={{ y: hidden ? -64 : 0 }}
+        transition={{ type: "spring", stiffness: 260, damping: 32, mass: 0.8 }}
         className="fixed top-0 left-0 right-0 z-50 bg-transparent"
       >
         <div className="site-container flex items-center justify-between px-6 py-6 md:px-10 xl:px-12">
@@ -99,7 +99,7 @@ export function Navbar() {
             initial={{ y: "-100%", opacity: 0.9 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "-100%", opacity: 0.9 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ type: "spring", stiffness: 260, damping: 30 }}
             className="fixed top-0 left-0 right-0 z-40 min-[810px]:hidden bg-white rounded-b-[24px] shadow-[0_12px_40px_rgba(0,0,0,0.08)]"
             style={{ height: 334 }}
           >

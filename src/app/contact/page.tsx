@@ -23,14 +23,9 @@ export default function ContactPage() {
 
   return (
     <div className="w-full bg-white">
-      {/* Header */}
+      {/* Header (static opacity: 1 matching Framer .framer-d0wh5l) */}
       <section className="site-container px-6 pt-[180px] pb-6 min-[810px]:px-10 min-[1200px]:px-12 min-[1200px]:pt-[200px] min-[1200px]:pb-12 border-b border-black/10">
-        <motion.div
-          initial={{ opacity: 0.001, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col gap-6"
-        >
+        <div className="flex flex-col gap-6">
           <h1 className="type-h1 text-left">
             SEND A
             <br />
@@ -42,15 +37,16 @@ export default function ContactPage() {
           >
             For project inquiries, collaborations, or additional portfolio materials, please use the form below.
           </h3>
-        </motion.div>
+        </div>
       </section>
 
-      {/* Two-Column Contact Section */}
+      {/* Two-Column Contact Section (matches appear-id="1r0883w") */}
       <section className="site-container px-6 pt-6 pb-[160px] min-[810px]:px-10 min-[1200px]:px-12 min-[1200px]:pt-12 min-[1200px]:pb-[160px]">
         <motion.div
           initial={{ opacity: 0.001, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ type: "spring", stiffness: 130, damping: 22, mass: 0.9 }}
+          style={{ willChange: "transform" }}
           className="flex flex-col gap-10 min-[810px]:flex-row min-[810px]:items-start min-[810px]:justify-between"
         >
           {/* Left: Email */}

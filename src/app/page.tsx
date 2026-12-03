@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { PROJECTS, SERVICES } from "@/data/projects";
 import { HeroImageTrail } from "@/components/HeroImageTrail";
+import { ParallaxImage } from "@/components/ParallaxImage";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { ArrowRightIcon, Footer } from "@/components/Footer";
@@ -14,52 +15,44 @@ export default function HomePage() {
       {/* 1. HERO SECTION */}
       <HeroImageTrail>
         <section className="site-container px-6 pt-[160px] pb-6 min-[810px]:px-10 min-[810px]:pt-[160px] min-[810px]:pb-10 min-[1200px]:px-12 min-[1200px]:pt-0 min-[1200px]:pb-12">
-          <div className="relative z-[3] flex flex-col items-center justify-center text-center min-[1200px]:min-h-[70vh] gap-6">
-            <motion.h1
-              initial={{ opacity: 0.001, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="type-h1 text-center"
-            >
+          {/* Single-block Hero Title & Sub entry animation matching Framer appear-id="z0qpl5" */}
+          <motion.div
+            initial={{ opacity: 0.001, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ type: "spring", stiffness: 130, damping: 22, mass: 0.9 }}
+            style={{ willChange: "transform" }}
+            className="relative z-[3] flex flex-col items-center justify-center text-center min-[1200px]:min-h-[70vh] gap-6"
+          >
+            <h1 className="type-h1 text-center">
               ADIGUN
               <br />
               DAVID©
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0.001, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="type-meta text-center uppercase"
-            >
+            <p className="type-meta text-center uppercase">
               WEB DESIGN + BRANDING
               <br />
               BASED IN OKE MAPO
               <br />
               AVAILABLE WORLDWIDE
-            </motion.p>
-          </div>
+            </p>
+          </motion.div>
 
-          {/* Full-width rounded Hero portrait (blue puffer & white sunglasses) */}
-          <motion.div
-            initial={{ opacity: 0.001, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-[1] mt-12 min-[1200px]:mt-4 w-full overflow-hidden rounded-[16px] bg-[#0a66e6]"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          {/* Full-width rounded Hero portrait with Framer ParallaxImage_prod (inset: -25% 0%, ±151.5px) */}
+          <div className="relative z-[1] mt-12 min-[1200px]:mt-4 w-full">
+            <ParallaxImage
               src="/images/BTQpZt0GQxcasBQOg220Aah6dk.png"
               alt="Adigun David portrait in blue puffer and white sunglasses"
-              className="w-full h-[520px] min-[810px]:h-[680px] min-[1200px]:h-[860px] object-cover object-center"
+              heightClass="h-[520px] min-[810px]:h-[640px] min-[1200px]:h-[742px]"
+              className="bg-[#0a66e6]"
             />
-          </motion.div>
+          </div>
         </section>
       </HeroImageTrail>
 
       {/* 2. SELECTED WORKS HEADER */}
       <section className="site-container px-6 pt-20 pb-8 min-[810px]:px-10 min-[1200px]:px-12 min-[1200px]:pt-24 min-[1200px]:pb-12 border-b border-black/10">
-        <Reveal className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6">
           <h1 className="type-h1 text-left">
             <span className="hidden min-[810px]:inline">
               SELECTED
@@ -75,10 +68,10 @@ export default function HomePage() {
             <br />
             EXECUTION, AND ATTENTION TO DETAIL
           </p>
-        </Reveal>
+        </div>
       </section>
 
-      {/* 3. SELECTED WORKS STICKY CARD STACK */}
+      {/* 3. SELECTED WORKS STICKY CARD STACK (pure CSS sticky top-[70px]) */}
       <section className="site-container px-6 pt-10 pb-6 min-[810px]:px-10 min-[1200px]:px-12 min-[1200px]:pt-12">
         <div className="flex flex-col gap-10 min-[1200px]:gap-14">
           {PROJECTS.map((project, idx) => (
@@ -104,7 +97,7 @@ export default function HomePage() {
       {/* 4. SERVICES SECTION */}
       <section className="w-full py-[88px] min-[1200px]:py-[144px]">
         <div className="site-container px-6 pb-12 min-[810px]:px-10 min-[1200px]:px-12 border-b border-black/10">
-          <Reveal className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6">
             <h1 className="type-h1 text-left">SERVICES</h1>
             <p className="type-meta uppercase max-w-[440px]">
               A TAILORED RANGE OF SERVICES THAT
@@ -113,10 +106,10 @@ export default function HomePage() {
               <br />
               STRATEGY, AND ATTENTION TO DETAIL.
             </p>
-          </Reveal>
+          </div>
         </div>
 
-        {/* Services rows with subtle 3-column vertical architectural grid lines */}
+        {/* Services rows: each enters via opacity 0->1 + translateY(50px)->0px */}
         <div className="site-container relative">
           {/* Background 3-column vertical grid lines (desktop) */}
           <div
@@ -129,8 +122,8 @@ export default function HomePage() {
           </div>
 
           <div className="relative z-[1]">
-            {SERVICES.map((service, idx) => (
-              <Reveal key={service.number} delay={idx * 0.05}>
+            {SERVICES.map((service) => (
+              <Reveal key={service.number} y={50}>
                 <div className="px-6 py-10 min-[810px]:px-10 min-[1200px]:px-12 min-[1200px]:py-12 border-b border-black/10 flex flex-col gap-8 min-[810px]:flex-row min-[810px]:items-start min-[810px]:justify-between">
                   {/* Left: Number */}
                   <div className="w-[80px] shrink-0">
@@ -164,7 +157,7 @@ export default function HomePage() {
       {/* 5. ABOUT SECTION */}
       <section className="site-container">
         <div className="px-6 pb-12 min-[810px]:px-10 min-[1200px]:px-12 border-b border-black/10">
-          <Reveal className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6">
             <h1 className="type-h1 text-left">
               <span className="hidden min-[810px]:inline">ABOUT</span>
               <span className="min-[810px]:hidden">ABOUT ME</span>
@@ -176,12 +169,12 @@ export default function HomePage() {
               <br />
               CREATIVE THINKING, &amp; ATTENTION TO DETAIL.
             </p>
-          </Reveal>
+          </div>
         </div>
 
-        {/* Indented editorial statement */}
+        {/* Indented editorial statement: opacity 1 throughout, translateY(90px) -> 0px */}
         <div className="px-6 pt-12 pb-2 min-[810px]:px-10 min-[1200px]:px-12 min-[1200px]:pt-[88px] min-[1200px]:pb-2">
-          <Reveal>
+          <Reveal y={90} noFade>
             <h2 className="type-h2 leading-[1.08em]">
               <span className="hidden min-[810px]:inline-block w-[160px] min-[1200px]:w-[220px]" />
               My process centers on thoughtful decisions and purposeful execution, where every detail and interaction is carefully considered. From concept development to final delivery, I collaborate with teams to create digital products that evolve and connect. I go beyond visual design, building systems that support real user needs. Effective design isn’t just about how things look—it’s about addressing the right problems for the right audience.
@@ -189,18 +182,18 @@ export default function HomePage() {
           </Reveal>
         </div>
 
-        {/* Split row: Futuristic Portrait + paragraph + Read more */}
+        {/* Split row: Futuristic Portrait + paragraph + Read more (static transform: none) */}
         <div className="px-6 py-12 min-[810px]:px-10 min-[1200px]:px-12 flex flex-col gap-10 min-[810px]:flex-row min-[810px]:items-start min-[810px]:justify-between">
-          <Reveal className="w-full min-[810px]:w-[258px] h-[400px] min-[810px]:h-[282px] shrink-0 overflow-hidden rounded-[8px] bg-[#f0f0f0]">
+          <div className="w-full min-[810px]:w-[258px] h-[400px] min-[810px]:h-[282px] shrink-0 overflow-hidden rounded-[8px] bg-[#f0f0f0]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/WfjyjpbcSAD5SW0wW4fAMJ5fdU.png"
               alt="Futuristic Portrait"
               className="w-full h-full object-cover"
             />
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.08} className="flex flex-col gap-10 max-w-[680px]">
+          <div className="flex flex-col gap-10 max-w-[680px]">
             <p className="type-body text-black/80 leading-[1.35em]">
               I approach each project with a focus on intention and usability, making sure every element contributes to a clear experience. From early exploration to final delivery, I work alongside teams to shape products that feel cohesive and reliable. My work extends beyond visuals, creating frameworks that support real interaction. Good design is not just about appearance—it’s about creating solutions that truly serve people.
             </p>
@@ -216,32 +209,36 @@ export default function HomePage() {
                 />
               </Link>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 6. REVIEWS SECTION */}
+      {/* 6. IMAGE BREAKER (.framer-154e1ob — ParallaxImage_prod) */}
+      <section className="site-container px-6 py-12 min-[810px]:px-10 min-[1200px]:px-12 min-[1200px]:py-16">
+        <ParallaxImage
+          src="/images/vITZxP2NvRcvxOcqLkvDrqRMuqM.png"
+          alt="Editorial visual breaker"
+          heightClass="h-[460px] min-[810px]:h-[620px] min-[1200px]:h-[742px]"
+        />
+      </section>
+
+      {/* 7. REVIEWS SECTION */}
       <section className="site-container px-6 pt-16 pb-16 min-[810px]:px-10 min-[1200px]:px-12 min-[1200px]:pt-[120px] min-[1200px]:pb-12">
         <div className="pb-12 border-b border-black/10">
-          <Reveal>
-            <h1 className="type-h1 text-left">REVIEWS</h1>
-          </Reveal>
+          <h1 className="type-h1 text-left">REVIEWS</h1>
         </div>
 
         <div className="pt-12 flex flex-col gap-10 min-[810px]:flex-row min-[810px]:items-stretch min-[810px]:gap-12">
-          <Reveal className="w-full min-[810px]:flex-1 h-[341px] min-[1200px]:h-[487px] overflow-hidden rounded-[8px] bg-[#f0f0f0]">
+          <div className="w-full min-[810px]:flex-1 h-[341px] min-[1200px]:h-[487px] overflow-hidden rounded-[8px] bg-[#f0f0f0]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/x6biEM2tYMX5VxsnB9BUYt7lZ0.png"
               alt="portrait with green jacket"
               className="w-full h-full object-cover"
             />
-          </Reveal>
+          </div>
 
-          <Reveal
-            delay={0.1}
-            className="w-full min-[810px]:flex-1 flex flex-col justify-between gap-10 py-2"
-          >
+          <div className="w-full min-[810px]:flex-1 flex flex-col justify-between gap-10 py-2">
             <blockquote className="type-h3 leading-[1.15em]">
               “Working with Taylor was seamless from start to finish. The attention to detail and clarity in design brought my ideas to life in a way that felt both professional and authentic. I’m genuinely impressed with the result.”
             </blockquote>
@@ -250,11 +247,11 @@ export default function HomePage() {
               <p className="type-brand">Podolski Rashford</p>
               <p className="type-body text-black/50">Founder</p>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 7. FOOTER */}
+      {/* 8. FOOTER */}
       <Footer showHeadlineCta />
     </div>
   );
